@@ -16,6 +16,7 @@ data/confusion_matrices.png
 
 # Local manuscript sources, reference papers and working notes.
 /SPRINGER/
+/SAUCIS/
 /literature/
 /kaynakca-raporu.doc
 *.md
