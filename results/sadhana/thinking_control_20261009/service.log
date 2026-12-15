@@ -1,0 +1,56 @@
+Traceback (most recent call last):
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 466, in <module>
+    
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 449, in main
+    assert not (RUN/'predictions.jsonl').exists(), 'Use --resume for existing outputs'
+        ^^^^^^^^^^^^^^^
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 227, in pilot_cap
+    raise RuntimeError('Pilot still reaches output limit; no main-test budget chosen')
+RuntimeError: Pilot still reaches output limit; no main-test budget chosen
+Traceback (most recent call last):
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 468, in <module>
+    main()
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 451, in main
+    cap=pilot_cap(PLAN)
+        ^^^^^^^^^^^^^^^
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 227, in pilot_cap
+    raise RuntimeError('Pilot still reaches output limit; no main-test budget chosen')
+RuntimeError: Pilot still reaches output limit; no main-test budget chosen
+Traceback (most recent call last):
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 495, in <module>
+    main()
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 479, in main
+    records=evaluate(PLAN,cap)
+            ^^^^^^^^^^^^^^^^^^
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 272, in evaluate
+    record = call(name, row, think, cap, 'evaluation')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 169, in call
+    body = api('generate', payload, timeout=600)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/run_thinking_control.py", line 55, in api
+    with urllib.request.urlopen(request, timeout=timeout) as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+ model  think   n  accuracy  f1_weighted  f1_macro  precision_retail_banking  precision_credit_reporting  precision_credit_card  precision_mortgages_and_loans  precision_debt_collection  recall_retail_banking  recall_credit_reporting  recall_credit_card  recall_mortgages_and_loans  recall_debt_collection  f1_retail_banking  f1_credit_reporting  f1_credit_card  f1_mortgages_and_loans  f1_debt_collection  invalid  length_terminations  empty_final  mean_latency_s  median_latency_s  p95_latency_s  mean_generated_tokens
+gemma4  False 500     0.730     0.729787  0.729787                  0.747664                    0.644628               0.740000                       0.813953                   0.732558                   0.80                     0.78                0.74                        0.70                    0.63           0.772947             0.705882        0.740000                0.752688            0.677419        0                    0            0        0.284078          0.259156       0.402815                 13.786
+gemma4   True 500     0.736     0.744680  0.744680                  0.763158                    0.689655               0.817073                       0.790698                   0.750000                   0.87                     0.80                0.67                        0.68                    0.66           0.813084             0.740741        0.736264                0.731183            0.702128       14                   14           14        6.186412          3.879045      21.590884                642.776
+ qwen3  False 500     0.694     0.692554  0.692554                  0.605442                    0.610169               0.741176                       0.811765                   0.830769                   0.89                     0.72                0.63                        0.69                    0.54           0.720648             0.660550        0.681081                0.745946            0.654545        0                    0            0        0.248994          0.246729       0.303751                  9.228
+ qwen3   True 500     0.746     0.744873  0.744873                  0.694656                    0.643411               0.825000                       0.868421                   0.797619                   0.91                     0.83                0.66                        0.66                    0.67           0.787879             0.724891        0.733333                0.750000            0.728261        0                    0            0        8.426340          6.781866      18.772258                360.086

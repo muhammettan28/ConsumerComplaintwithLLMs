@@ -2,11 +2,13 @@
 ollama-models/
 __pycache__/
 .ipynb_checkpoints/
-/checkpoints/
+/checkpoints/**
+!/checkpoints/**/
+!/checkpoints/**/training_report.json
+!/checkpoints/**/fit_complete.json
+!/checkpoints/**/run_config.json
+!/checkpoints/**/trainer_state.json
 /tmp/
-/archive_v1/
-data/results.csv
-data/confusion_matrices.png
 *.slurm
 *.sh
 *.lzma
@@ -14,20 +16,10 @@ data/confusion_matrices.png
 *.exe
 *.cab
 
-# Local manuscript sources, reference papers and working notes.
-/SPRINGER/
+# Local submission sources and forms; experimental evidence is versioned separately.
 /SAUCIS/
-/literature/
-/kaynakca-raporu.doc
 *.md
 !/README.md
-
-# Local manuscript utilities; experiment and analysis scripts remain versioned.
-/utils/audit_manuscript.py
-/utils/build_feedback_figures.py
-/utils/export_legacy_manuscript.py
-/utils/export_qlora_manuscript.py
-/utils/export_replication_manuscript.py
 
 # Keep training/validation CSVs, manifests, compact metrics and method records.
 /results/sadhana/*.joblib
@@ -35,11 +27,9 @@ data/confusion_matrices.png
 /results/sadhana/**/preds_*.csv
 /results/sadhana/**/serial_benchmark.csv
 /results/sadhana/thinking_control_*/predictions.csv
-/results/sadhana/**/*.log
+/results/sadhana/**/*build.log
 
 # Local publication checks and disposable build workspaces.
-/results/sadhana/reviewer_audit/
 /results/sadhana/**/manuscript_preview/
 /results/sadhana/**/manuscript_before_*/
 /results/sadhana/**/manuscript_*.json
-/results/sadhana/replication_20261008/pipeline_verification.json

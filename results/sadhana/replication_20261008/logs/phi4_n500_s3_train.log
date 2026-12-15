@@ -1,0 +1,119 @@
+{
+  "model": "microsoft/phi-4",
+  "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+  "model_type": "phi3",
+  "prompt_tokens": 97,
+  "thinking_requested": false,
+  "loader_class": "Phi3ForCausalLM",
+  "target_end_token": "<|im_end|>",
+  "cuda": true
+}
+trainable params: 27,852,800 || all params: 14,687,360,000 || trainable%: 0.1896
+{'loss': '0.7085', 'grad_norm': '3.689', 'learning_rate': '0', 'epoch': '0.032'}
+{'loss': '0.7302', 'grad_norm': '3.762', 'learning_rate': '6.667e-05', 'epoch': '0.064'}
+{'loss': '0.5149', 'grad_norm': '3.384', 'learning_rate': '0.0001333', 'epoch': '0.096'}
+{'loss': '0.1954', 'grad_norm': '0.565', 'learning_rate': '0.0002', 'epoch': '0.128'}
+{'loss': '0.1003', 'grad_norm': '0.5192', 'learning_rate': '0.0001999', 'epoch': '0.16'}
+{'loss': '0.09073', 'grad_norm': '0.4345', 'learning_rate': '0.0001998', 'epoch': '0.192'}
+{'loss': '0.1018', 'grad_norm': '0.479', 'learning_rate': '0.0001995', 'epoch': '0.224'}
+{'loss': '0.09021', 'grad_norm': '0.373', 'learning_rate': '0.0001991', 'epoch': '0.256'}
+{'loss': '0.1742', 'grad_norm': '0.6946', 'learning_rate': '0.0001986', 'epoch': '0.288'}
+{'loss': '0.1407', 'grad_norm': '0.53', 'learning_rate': '0.000198', 'epoch': '0.32'}
+{'loss': '0.1126', 'grad_norm': '0.3805', 'learning_rate': '0.0001972', 'epoch': '0.352'}
+{'loss': '0.1012', 'grad_norm': '0.3653', 'learning_rate': '0.0001964', 'epoch': '0.384'}
+{'loss': '0.1114', 'grad_norm': '0.3114', 'learning_rate': '0.0001954', 'epoch': '0.416'}
+{'loss': '0.1132', 'grad_norm': '0.3098', 'learning_rate': '0.0001943', 'epoch': '0.448'}
+{'loss': '0.05848', 'grad_norm': '0.2563', 'learning_rate': '0.0001932', 'epoch': '0.48'}
+{'loss': '0.08684', 'grad_norm': '0.2565', 'learning_rate': '0.0001919', 'epoch': '0.512'}
+{'loss': '0.04977', 'grad_norm': '0.1798', 'learning_rate': '0.0001905', 'epoch': '0.544'}
+{'loss': '0.06871', 'grad_norm': '0.2843', 'learning_rate': '0.000189', 'epoch': '0.576'}
+{'loss': '0.118', 'grad_norm': '0.3966', 'learning_rate': '0.0001874', 'epoch': '0.608'}
+{'loss': '0.0801', 'grad_norm': '0.2921', 'learning_rate': '0.0001857', 'epoch': '0.64'}
+{'loss': '0.05695', 'grad_norm': '0.2223', 'learning_rate': '0.000184', 'epoch': '0.672'}
+{'loss': '0.0671', 'grad_norm': '0.2351', 'learning_rate': '0.0001821', 'epoch': '0.704'}
+{'loss': '0.07215', 'grad_norm': '0.2718', 'learning_rate': '0.0001801', 'epoch': '0.736'}
+{'loss': '0.1324', 'grad_norm': '0.4092', 'learning_rate': '0.000178', 'epoch': '0.768'}
+{'loss': '0.1209', 'grad_norm': '0.3673', 'learning_rate': '0.0001759', 'epoch': '0.8'}
+{'loss': '0.1231', 'grad_norm': '0.2671', 'learning_rate': '0.0001736', 'epoch': '0.832'}
+{'loss': '0.05047', 'grad_norm': '0.1993', 'learning_rate': '0.0001713', 'epoch': '0.864'}
+{'loss': '0.1328', 'grad_norm': '0.3424', 'learning_rate': '0.0001689', 'epoch': '0.896'}
+{'loss': '0.06614', 'grad_norm': '0.2246', 'learning_rate': '0.0001664', 'epoch': '0.928'}
+{'loss': '0.06008', 'grad_norm': '0.1856', 'learning_rate': '0.0001638', 'epoch': '0.96'}
+{'loss': '0.06277', 'grad_norm': '0.1585', 'learning_rate': '0.0001612', 'epoch': '0.992'}
+{'loss': '0.06363', 'grad_norm': '0.3135', 'learning_rate': '0.0001585', 'epoch': '1'}
+{'eval_loss': '0.07542', 'eval_runtime': '450.6', 'eval_samples_per_second': '4.439', 'eval_steps_per_second': '4.439', 'epoch': '1'}
+/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in microsoft/phi-4 - will assume that the vocabulary was not modified.
+  warnings.warn(
+{'loss': '0.06216', 'grad_norm': '0.1684', 'learning_rate': '0.0001557', 'epoch': '1.032'}
+{'loss': '0.0369', 'grad_norm': '0.1581', 'learning_rate': '0.0001529', 'epoch': '1.064'}
+{'loss': '0.04471', 'grad_norm': '0.1695', 'learning_rate': '0.00015', 'epoch': '1.096'}
+{'loss': '0.06673', 'grad_norm': '0.222', 'learning_rate': '0.000147', 'epoch': '1.128'}
+{'loss': '0.07384', 'grad_norm': '0.2166', 'learning_rate': '0.000144', 'epoch': '1.16'}
+{'loss': '0.1578', 'grad_norm': '0.5238', 'learning_rate': '0.000141', 'epoch': '1.192'}
+{'loss': '0.0315', 'grad_norm': '0.2008', 'learning_rate': '0.0001379', 'epoch': '1.224'}
+{'loss': '0.08915', 'grad_norm': '0.3748', 'learning_rate': '0.0001347', 'epoch': '1.256'}
+{'loss': '0.05578', 'grad_norm': '0.3238', 'learning_rate': '0.0001315', 'epoch': '1.288'}
+{'loss': '0.02753', 'grad_norm': '0.1512', 'learning_rate': '0.0001283', 'epoch': '1.32'}
+{'loss': '0.06221', 'grad_norm': '0.3537', 'learning_rate': '0.0001251', 'epoch': '1.352'}
+{'loss': '0.06114', 'grad_norm': '0.3292', 'learning_rate': '0.0001218', 'epoch': '1.384'}
+{'loss': '0.04022', 'grad_norm': '0.2159', 'learning_rate': '0.0001185', 'epoch': '1.416'}
+{'loss': '0.04148', 'grad_norm': '0.19', 'learning_rate': '0.0001151', 'epoch': '1.448'}
+{'loss': '0.06872', 'grad_norm': '0.2584', 'learning_rate': '0.0001118', 'epoch': '1.48'}
+{'loss': '0.09705', 'grad_norm': '0.3776', 'learning_rate': '0.0001084', 'epoch': '1.512'}
+{'loss': '0.0605', 'grad_norm': '0.2482', 'learning_rate': '0.0001051', 'epoch': '1.544'}
+{'loss': '0.05881', 'grad_norm': '0.2171', 'learning_rate': '0.0001017', 'epoch': '1.576'}
+{'loss': '0.03963', 'grad_norm': '0.1967', 'learning_rate': '9.831e-05', 'epoch': '1.608'}
+{'loss': '0.03951', 'grad_norm': '0.1993', 'learning_rate': '9.494e-05', 'epoch': '1.64'}
+{'loss': '0.02979', 'grad_norm': '0.1388', 'learning_rate': '9.156e-05', 'epoch': '1.672'}
+{'loss': '0.03626', 'grad_norm': '0.2012', 'learning_rate': '8.82e-05', 'epoch': '1.704'}
+{'loss': '0.05374', 'grad_norm': '0.252', 'learning_rate': '8.486e-05', 'epoch': '1.736'}
+{'loss': '0.02648', 'grad_norm': '0.1934', 'learning_rate': '8.153e-05', 'epoch': '1.768'}
+{'loss': '0.1135', 'grad_norm': '0.3904', 'learning_rate': '7.822e-05', 'epoch': '1.8'}
+{'loss': '0.0499', 'grad_norm': '0.3122', 'learning_rate': '7.493e-05', 'epoch': '1.832'}
+{'loss': '0.0417', 'grad_norm': '0.3185', 'learning_rate': '7.168e-05', 'epoch': '1.864'}
+{'loss': '0.07611', 'grad_norm': '0.3362', 'learning_rate': '6.846e-05', 'epoch': '1.896'}
+{'loss': '0.02227', 'grad_norm': '0.2357', 'learning_rate': '6.527e-05', 'epoch': '1.928'}
+{'loss': '0.04386', 'grad_norm': '0.2095', 'learning_rate': '6.212e-05', 'epoch': '1.96'}
+{'loss': '0.03441', 'grad_norm': '0.2001', 'learning_rate': '5.902e-05', 'epoch': '1.992'}
+{'loss': '0.005168', 'grad_norm': '0.08096', 'learning_rate': '5.596e-05', 'epoch': '2'}
+{'eval_loss': '0.06744', 'eval_runtime': '450.5', 'eval_samples_per_second': '4.439', 'eval_steps_per_second': '4.439', 'epoch': '2'}
+/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in microsoft/phi-4 - will assume that the vocabulary was not modified.
+  warnings.warn(
+{'loss': '0.02768', 'grad_norm': '0.1774', 'learning_rate': '5.295e-05', 'epoch': '2.032'}
+{'loss': '0.03101', 'grad_norm': '0.1606', 'learning_rate': '5e-05', 'epoch': '2.064'}
+{'loss': '0.04375', 'grad_norm': '0.1839', 'learning_rate': '4.71e-05', 'epoch': '2.096'}
+{'loss': '0.02432', 'grad_norm': '0.2736', 'learning_rate': '4.427e-05', 'epoch': '2.128'}
+{'loss': '0.02228', 'grad_norm': '0.1429', 'learning_rate': '4.15e-05', 'epoch': '2.16'}
+{'loss': '0.02162', 'grad_norm': '0.1506', 'learning_rate': '3.879e-05', 'epoch': '2.192'}
+{'loss': '0.01787', 'grad_norm': '0.1255', 'learning_rate': '3.615e-05', 'epoch': '2.224'}
+{'loss': '0.04673', 'grad_norm': '0.3037', 'learning_rate': '3.359e-05', 'epoch': '2.256'}
+{'loss': '0.007574', 'grad_norm': '0.09369', 'learning_rate': '3.11e-05', 'epoch': '2.288'}
+{'loss': '0.03144', 'grad_norm': '0.1774', 'learning_rate': '2.869e-05', 'epoch': '2.32'}
+{'loss': '0.03631', 'grad_norm': '0.1629', 'learning_rate': '2.637e-05', 'epoch': '2.352'}
+{'loss': '0.0247', 'grad_norm': '0.1532', 'learning_rate': '2.412e-05', 'epoch': '2.384'}
+{'loss': '0.01654', 'grad_norm': '0.1245', 'learning_rate': '2.197e-05', 'epoch': '2.416'}
+{'loss': '0.007673', 'grad_norm': '0.1455', 'learning_rate': '1.99e-05', 'epoch': '2.448'}
+{'loss': '0.01763', 'grad_norm': '0.1076', 'learning_rate': '1.792e-05', 'epoch': '2.48'}
+{'loss': '0.06504', 'grad_norm': '0.2982', 'learning_rate': '1.604e-05', 'epoch': '2.512'}
+{'loss': '0.04546', 'grad_norm': '0.2505', 'learning_rate': '1.425e-05', 'epoch': '2.544'}
+{'loss': '0.01691', 'grad_norm': '0.178', 'learning_rate': '1.257e-05', 'epoch': '2.576'}
+{'loss': '0.02354', 'grad_norm': '0.2213', 'learning_rate': '1.098e-05', 'epoch': '2.608'}
+{'loss': '0.02924', 'grad_norm': '0.219', 'learning_rate': '9.489e-06', 'epoch': '2.64'}
+{'loss': '0.005897', 'grad_norm': '0.1074', 'learning_rate': '8.104e-06', 'epoch': '2.672'}
+{'loss': '0.03431', 'grad_norm': '0.1874', 'learning_rate': '6.825e-06', 'epoch': '2.704'}
+{'loss': '0.04899', 'grad_norm': '0.2369', 'learning_rate': '5.652e-06', 'epoch': '2.736'}
+{'loss': '0.01295', 'grad_norm': '0.2593', 'learning_rate': '4.586e-06', 'epoch': '2.768'}
+{'loss': '0.04658', 'grad_norm': '0.3044', 'learning_rate': '3.629e-06', 'epoch': '2.8'}
+{'loss': '0.0464', 'grad_norm': '0.2551', 'learning_rate': '2.783e-06', 'epoch': '2.832'}
+{'loss': '0.005502', 'grad_norm': '0.06649', 'learning_rate': '2.047e-06', 'epoch': '2.864'}
+{'loss': '0.07175', 'grad_norm': '0.3365', 'learning_rate': '1.423e-06', 'epoch': '2.896'}
+{'loss': '0.02174', 'grad_norm': '0.1605', 'learning_rate': '9.115e-07', 'epoch': '2.928'}
+{'loss': '0.01437', 'grad_norm': '0.1272', 'learning_rate': '5.131e-07', 'epoch': '2.96'}
+{'loss': '0.01874', 'grad_norm': '0.1769', 'learning_rate': '2.281e-07', 'epoch': '2.992'}
+{'loss': '0.08518', 'grad_norm': '0.7731', 'learning_rate': '5.705e-08', 'epoch': '3'}
+{'eval_loss': '0.07364', 'eval_runtime': '450.6', 'eval_samples_per_second': '4.438', 'eval_steps_per_second': '4.438', 'epoch': '3'}
+/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in microsoft/phi-4 - will assume that the vocabulary was not modified.
+  warnings.warn(
+{'train_runtime': '2414', 'train_samples_per_second': '0.621', 'train_steps_per_second': '0.04', 'train_loss': '0.07785', 'epoch': '3'}
+/home/tan/anaconda3/envs/ConsumerComplaint/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in microsoft/phi-4 - will assume that the vocabulary was not modified.
+  warnings.warn(

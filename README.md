@@ -8,12 +8,18 @@ inference, QLoRA adaptation, supervised classifiers and thinking-on/off controls
 
 | Directory | Contents |
 | --- | --- |
-| `utils/` | Data preparation, training, inference and statistical analysis |
+| `utils/` | Data preparation, training, inference, audits and figure generation |
 | `dataset/` | Source CSV, fixed test subsets and training/validation splits |
 | `preds/` | Predictions from the eleven-model zero-shot benchmark |
 | `results/sadhana/` | Metrics, configurations, comparisons and run metadata |
 | `results/sadhana/validation/` | Data integrity, overlap and split verification |
-| `figures/` | Experimental plots |
+| `figures/` | The twelve scientific figures used in the main paper and supplement |
+| `checkpoints/` | Local selected model weights and compact training records |
+
+The local `SAUCIS/` directory contains the current submission sources, PDFs,
+copyright form and figure assets. Manuscript files and model binaries are
+excluded from Git. Experiment directory identifiers are preserved so that
+recorded paths, manifests and verification scripts continue to match.
 
 ## Environment
 
@@ -37,8 +43,10 @@ The source file is `dataset/complaints.csv`, obtained from the
 The five categories are `credit_reporting`, `debt_collection`, `credit_card`,
 `mortgages_and_loans` and `retail_banking`.
 
-The benchmark samples complaints whose original narratives contain at most
-500 characters. Paired 250-character views use the same records and labels.
+The benchmark samples complaints whose processed CSV narratives contain at
+most 500 characters. The supplied texts are already normalised; the study's
+normalisation routine changes none of the 162,411 non-missing texts.
+Paired 250-character views use the same records and labels.
 Balanced and reduced-imbalance conditions partly overlap and are not
 independent replications.
 
@@ -58,6 +66,17 @@ Verify the saved splits without changing data or running a model:
 ```bash
 python utils/audit_split_integrity.py --output results/sadhana/validation/split_integrity.json
 ```
+
+Audit source texts with multiple labels and the sensitivity of saved
+500-character scores to excluding them:
+
+```bash
+python utils/audit_source_label_ambiguity.py --output-dir results/sadhana/validation
+```
+
+This leaves all primary splits and predictions unchanged. HF sensitivity
+rows require the locally retained per-example outputs; missing prediction
+sets are listed in the audit report.
 
 Keep the supplied test CSVs unchanged when analysing the saved predictions.
 `utils/build_experiment_subsets.py` constructs test sets and can overwrite them.
@@ -114,8 +133,40 @@ Multi-seed summaries are in `results/sadhana/replication_20261008/`, including
 `results/sadhana/thinking_control_20261009/`. Invalid outputs count as errors.
 Between-fit variation and paired test-set uncertainty are reported separately.
 
-Source data, fixed splits, zero-shot predictions, compact metrics and method
-records are versioned. Model checkpoints, large generated HF prediction files,
-raw JSONL responses and runtime logs are excluded. Full HF recomputation and
-verification require those outputs to be regenerated or supplied separately;
-the tracked metric summaries do not replace per-example predictions.
+The three-epoch 500-record DistilBERT control remains in
+`results/sadhana/distilbert/n500/`, because it is reported in the supplement.
+Training and evaluation logs remain alongside the completed runs. Pilot
+records that selected the thinking-control token budget remain with that
+experiment's protocol and amendment.
+
+| Reported evidence | Saved records |
+| --- | --- |
+| Eleven-model GGUF benchmark | `results/sadhana/per_run_metrics.csv`, `pooled_bootstrap_ci.csv`, `parser_audit.csv` and `preds/` |
+| Label-budget classifiers | `results/sadhana/supervised_baseline_summary.csv`, `classical/` and `distilbert/` |
+| Three-seed adaptation and resources | `results/sadhana/replication_20261008/`: `qlora_per_fit.csv`, `qlora_seed_summary.csv`, `training_resources.csv` and `label_matched_comparisons.csv` |
+| Thinking-policy control | `results/sadhana/thinking_control_20261009/`: fixed inputs, study plan, protocol, amendment, predictions and paired results |
+| Split integrity and source-label ambiguity | `results/sadhana/validation/`: integrity reports, affected input hashes and sensitivity results |
+| Fit configuration and validation histories | Compact JSON records under `checkpoints/`, plus experiment training/evaluation logs |
+
+## Figures
+
+The flat `figures/` directory contains the publication's scientific images.
+The matching assets in local `SAUCIS/figure/` are used by LaTeX, alongside
+the journal's three logo/licence images. Regenerate figures from saved data:
+
+```bash
+python utils/analyze_seeds.py
+python utils/generate_narrative_length_figure.py
+python utils/generate_comparison_figures.py
+```
+
+The comparison generator also saves plotted values and source hashes under
+`results/sadhana/figure_data/`. Figure generation does not run a model or
+update manuscript files.
+
+Source data, fixed splits, zero-shot predictions, compact metrics, method
+records, experiment logs and compact checkpoint training records are
+versioned. Large model binaries, generated HF per-example prediction files
+and raw JSONL responses remain local. Full HF recomputation and verification
+require those outputs to be regenerated or supplied separately; tracked
+metric summaries do not replace per-example predictions.

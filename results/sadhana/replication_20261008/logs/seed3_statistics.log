@@ -1,0 +1,4 @@
+ model    n  test_seeds_available  base_f1_weighted  adapter_f1_weighted  delta_f1_weighted  base_accuracy  adapter_accuracy
+gemma4 3000                     3          0.751959             0.776775           0.024816       0.751333             0.776
+ qwen3 3000                     3          0.709882             0.788026           0.078145       0.715667             0.788
+  phi4 3000                     3          0.688647             0.786747           0.098100       0.687667             0.786

@@ -7,12 +7,12 @@ computes per-run metrics, aggregates across test subsets (mean ± std), and prod
   - results/table_imbalanced.csv
   - results/table_size_sensitivity.csv
   - results/table_vs_reference.csv
-  - figures/v2/f1_balanced_errbar.png
-  - figures/v2/f1_imbalanced_errbar.png
-  - figures/v2/comparison_A_vs_B.png
-  - figures/v2/vs_reference.png
-  - figures/v2/size_sensitivity.png
-  - figures/v2/confusion_{model}_{condition}_{size}.png  (averaged confusion matrix)
+  - figures/f1_balanced_errbar.png
+  - figures/f1_imbalanced_errbar.png
+  - figures/comparison_A_vs_B.png
+  - figures/vs_reference.png
+  - figures/size_sensitivity.png
+  - figures/confusion_{model}_{condition}_{size}.png  (averaged confusion matrix)
 
 Usage:
   python3 utils/analyze_seeds.py
@@ -72,8 +72,8 @@ REFERENCE = {
 }
 
 PREDS_DIR   = ROOT / "preds"
-RESULTS_DIR = ROOT / "results"
-FIGS_DIR    = ROOT / "figures/v2"
+RESULTS_DIR = ROOT / "results/sadhana/gguf_tables"
+FIGS_DIR    = ROOT / "figures"
 
 
 # ── Helpers ────────────────────────────────────────────────────────────────
@@ -496,7 +496,7 @@ def main():
                 fname=os.path.join(FIGS_DIR, f"confusion_{model}_{cond}.png"),
             )
 
-    print("\nDone. Results -> results/   Figures -> figures/v2/")
+    print("\nDone. Results -> results/   Figures -> figures/")
 
 
 if __name__ == "__main__":

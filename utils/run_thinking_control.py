@@ -338,145 +338,13 @@ def summarize(records):
     return summary, comparison
 
 
-def export(summary, comparison, install=True):
-    tex = ROOT / 'SPRINGER'
-    lines = [r'\subsection{Controlled Thinking-On/Off Comparison}', r'\label{sec:thinking_control}',
-        'We separately compare thinking policies for the currently installed',
-        'Gemma~4~12B and Qwen3~14B GGUF artifacts. The same 500 preserved',
-        'balanced short-narrative inputs (100 per class) are evaluated in both',
-        'modes; an excluded ten-record technical pilot selects a common total',
-        'generation cap before evaluation. Temperature is zero; prompts,',
-        'artifact, context, runtime and generation cap are fixed within pairs.',
-        'Requests run serially after warmup, with alternating mode order.',
-        'Only final-answer JSON is parsed; invalid outputs remain errors.',
-        'Table~\\ref{tab:thinking_control} reports this additional base-model',
-        'experiment; it does not recover the unrecorded modes of archived runs.',
-        r'\begin{table}[tb]\centering\small',
-        r'\caption{Thinking policies on the same 500 balanced inputs. Latency',
-        r'is warm serial HTTP wall time, including full-response transfer and',
-        r'excluding initial loading; it is separate from HF generation timing.',
-        r'Generated tokens include reasoning. Invalid outputs remain in F1.}',
-        r'\label{tab:thinking_control}', r'\begin{tabular}{llrrrr}\toprule',
-        r'Model & Thinking & F1 & Invalid & Latency (s) & Tokens \\\midrule']
-    for row in summary.itertuples():
-        name = 'Gemma 4' if row.model == 'gemma4' else 'Qwen3'
-        lines.append(f'{name} & {"On" if row.think else "Off"} & {row.f1_weighted:.4f} & {row.invalid} & {row.mean_latency_s:.2f} & {row.mean_generated_tokens:.1f}'+r' \\')
-    lines.append(r'\botrule\end{tabular}\end{table}')
-    for row in comparison.itertuples():
-        name = 'Gemma~4' if row.model == 'gemma4' else 'Qwen3'
-        delta = (summary[(summary.model==row.model)&summary.think].iloc[0].f1_weighted -
-                 summary[(summary.model==row.model)&~summary.think].iloc[0].f1_weighted)*100
-        lines.append(f'For {name}, the thinking-on minus thinking-off weighted-F1 change is '
-            f'{delta:+.2f} percentage points; the unadjusted paired 95\\,\\% interval is '
-            f'[{row.delta_f1_weighted_ci_low*100:+.2f}, {row.delta_f1_weighted_ci_high*100:+.2f}]. '
-            f'The two-model Holm-adjusted accuracy-test $p$ value is {row.mcnemar_p_holm:.4g}.')
-    lines += ['These intervals condition on the fixed test subset and current',
-              'artifacts; no new training-seed or prompt robustness is established.',
-              'The comparison estimates thinking policy under a fixed total-token',
-              'budget, including any limit terminations. Complete protocol and',
-              'class metrics are given in Supplementary Section~\\ref{S-sec:thinking_protocol}.']
-    protocol = json.loads((RUN/'protocol.json').read_text())
-    supplementary = [r'\subsection{Thinking-control protocol and class metrics}', r'\label{sec:thinking_protocol}',
-        f'The evaluation uses selection seed {SEED}, a total generation cap of {protocol["output_cap"]} tokens',
-        'in both modes and both models, an 8,192-token context, temperature zero',
-        f'and Ollama {PLAN["metadata"]["version"]}. No JSON grammar is forced.',
-        'The ten balanced pilot records are excluded from the 500 evaluation',
-        'records by normalised-text hash. Selection precedes all pilot outputs;',
-        'the cap is selected from termination/empty-final flags, never accuracy.',
-        'Each request stores its full prompt/options, separate reasoning and final',
-        'response, token counts, termination reason, loading/generation duration',
-        'and serial HTTP wall time. Cluster-stratified paired bootstrap uses',
-        '5,000 draws; two exact two-sided McNemar tests use Holm correction.',
-        'Raw outputs and manifests are in', r'\path{results/sadhana/thinking_control_20261009/}.',
-        r'\begin{itemize}']
-    if protocol.get('bounded_fallback_used'):
-        supplementary[-1:-1] = ['At the highest prespecified cap, one excluded Gemma thinking-on',
-            'pilot input still terminates at the length limit. A technical',
-            'amendment recorded before any main predictions fixes this finite',
-            'budget instead of extending the search. All length-terminated main',
-            'responses count as errors, including any embedded JSON; the two modes',
-            'retain identical budgets and unchanged input selection.']
-    for name in MODELS:
-        m = PLAN['metadata']['models'][name]['tag']
-        supplementary.append(r'\item '+m['name'].replace('_',r'\_')+' ('+m['details']['quantization_level'].replace('_',r'\_')+r'): artifact digest \newline\texttt{'+m['digest']+'}.')
-    supplementary.extend([r'\end{itemize}',r'Table~\ref{tab:thinking_class} reports per-class F1.',
-        r'\begin{table}[tb]\centering\small',r'\caption{Class F1 in the controlled thinking experiment.}',
-        r'\label{tab:thinking_class}',r'\begin{tabular}{llrrrrr}\toprule',
-        r'Model & Mode & Retail & CreditRep. & Card & Mortg. & Debt \\\midrule'])
-    for row in summary.to_dict('records'):
-        supplementary.append(('Gemma 4' if row['model']=='gemma4' else 'Qwen3')+' & '+('On' if row['think'] else 'Off')+' & '+
-            ' & '.join(f'{row[f"f1_{c}"]:.4f}' for c in CATEGORIES)+r' \\')
-    supplementary.append(r'\bottomrule\end{tabular}\end{table}')
-    # Stage exact sources and validate both PDFs before replacing live files.
-    import shutil
-    protected = [*tex.glob('*.tex'), tex/'references.bib']
-    before_sha256 = {str(p): sha(p) for p in protected}
-    preview = RUN/'manuscript_preview'
-    if preview.exists():
-        shutil.rmtree(preview)
-    shutil.copytree(tex, preview)
-    (preview/'thinking_control.tex').write_text('\n'.join(lines)+'\n')
-    (preview/'thinking_control_supplementary.tex').write_text('\n'.join(supplementary)+'\n')
-    main = (preview/'main.tex').read_text()
-    main = main.replace('the benefit of reasoning. A controlled thinking-on/off comparison on\nidentical complaints is needed to support that causal claim.',
-        'the benefit of reasoning. The additional paired thinking-policy\ncomparison in Section~\\ref{sec:thinking_control} uses current pinned\nartifacts and identical complaints; it does not retrospectively identify\nthe modes or artifacts of the archived benchmark.')
-    if r'\input{thinking_control}' not in main:
-        assert main.count(r'\input{qlora_results}')==1
-        main = main.replace(r'\input{qlora_results}', r'\input{qlora_results}'+'\n'+r'\input{thinking_control}')
-    (preview/'main.tex').write_text(main)
-    supp = (preview/'supplementary_material.tex').read_text()
-    if r'\input{thinking_control_supplementary}' not in supp:
-        assert supp.count(r'\input{serial_token_analysis}')==1
-        supp = supp.replace(r'\input{serial_token_analysis}', r'\input{serial_token_analysis}'+'\n'+r'\input{thinking_control_supplementary}')
-    (preview/'supplementary_material.tex').write_text(supp)
-    if __package__:
-        from .audit_manuscript import audit
-    else:
-        from audit_manuscript import audit
-    if __package__:
-        from . import audit_manuscript
-    else:
-        import audit_manuscript
-    old = audit_manuscript.TEX
-    try:
-        audit_manuscript.TEX=preview
-        checked = audit()
-    finally:
-        audit_manuscript.TEX=old
-    for stem in ['supplementary_material','main']:
-        with (RUN/f'{stem}_build.log').open('w') as log:
-            subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error',stem+'.tex'], cwd=preview,
-                           stdout=log, stderr=subprocess.STDOUT, check=True)
-        log = (preview/f'{stem}.log').read_text()
-        assert not any(w in log for w in ['Overfull', 'undefined references', 'undefined on input', 'Undefined control sequence']), f'Build warnings: {stem}'
-    assert all(sha(Path(p)) == expected for p, expected in before_sha256.items()), 'Manuscript edited during preview build; retry using latest sources'
-    if not install:
-        return checked
-    backup=RUN/'manuscript_before_thinking';backup.mkdir(exist_ok=True)
-    for name in ['main.tex','supplementary_material.tex']:
-        if not (backup/name).exists():
-            shutil.copy2(tex/name, backup/name)
-    for name in ['main.tex','supplementary_material.tex','thinking_control.tex','thinking_control_supplementary.tex']:
-        shutil.copy2(preview/name,tex/name)
-    for stem in ['main','supplementary_material']:
-        for ext in ['pdf','aux','bbl','blg','log','out','fdb_latexmk','fls']:
-            p=preview/f'{stem}.{ext}'
-            if p.exists():
-                shutil.copy2(p,tex/p.name)
-    save(RUN/'manuscript_export.json', {'exported_local':stamp(), 'phase':'complete', 'audit':checked,
-          'note':'New controlled artifact experiment; historical unverified modes unchanged'})
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prepare-only', action='store_true')
     parser.add_argument('--resume', action='store_true')
-    parser.add_argument('--export-manuscript', action='store_true',
-                        help='Also export to locally available manuscript sources')
     args = parser.parse_args()
-    if args.export_manuscript and not all(path.exists() for path in [
-            ROOT/'SPRINGER/main.tex', ROOT/'utils/audit_manuscript.py']):
-        parser.error('--export-manuscript requires the local manuscript files and audit utility')
     (ROOT/'checkpoints').mkdir(exist_ok=True)
     with (ROOT/'checkpoints/.qlora_queue.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -499,11 +367,8 @@ def main():
             records=evaluate(PLAN,cap)
             progress('analysis',done_predictions=2000,total_predictions=2000)
             summary,comparison=summarize(records)
-            if args.export_manuscript:
-                progress('manuscript_export',done_predictions=2000,total_predictions=2000)
-                export(summary,comparison)
             progress('complete',active_model=None,done_predictions=2000,total_predictions=2000,
-                     manuscript_updated=args.export_manuscript,completed_local=stamp())
+                     completed_local=stamp())
             print(summary.to_string(index=False),flush=True)
             subprocess.run(['systemctl','--user','disable','consumercomplaint-thinking-control.service'],
                            capture_output=True, check=False)

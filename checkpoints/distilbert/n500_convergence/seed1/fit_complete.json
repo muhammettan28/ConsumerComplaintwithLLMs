@@ -1,0 +1,12 @@
+{
+  "fit_seconds": 24.24241995398188,
+  "peak_allocated_vram_gb": 1.2382512092590332,
+  "train_metrics": {
+    "train_runtime": 23.6723,
+    "train_samples_per_second": 633.653,
+    "train_steps_per_second": 40.554,
+    "train_loss": 0.5208348194758098,
+    "epoch": 15.0
+  },
+  "selected_checkpoint": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/distilbert/n500_convergence/seed1/checkpoint-320"
+}

@@ -1,0 +1,20 @@
+{
+  "model": "phi4",
+  "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+  "train_size": 500,
+  "seed": 1,
+  "epochs": 3,
+  "rank": 8,
+  "max_length": 512,
+  "max_steps": -1,
+  "preflight": false,
+  "resume": false,
+  "hf_model_id": "microsoft/phi-4",
+  "hf_revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+  "target_modules": [
+    "qkv_proj",
+    "o_proj",
+    "gate_up_proj",
+    "down_proj"
+  ]
+}

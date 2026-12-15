@@ -1,0 +1,20 @@
+{
+  "scope": "Saved-data audit; primary data, predictions and scores unchanged",
+  "source_sha256": "a120ac8450cb3839bf0085bbae68f7c0f3b5351302cafd0bc85ae27a251010b4",
+  "nonmissing_source_texts": 162411,
+  "normalisation_changed_texts": 0,
+  "source_conflicting_label_groups": 133,
+  "affected_unique_test_texts": 11,
+  "affected_test_rows": 17,
+  "affected_rows_by_dataset": {
+    "1_subset_balanced_500": 5,
+    "1_subset_imbalanced_500": 3,
+    "2_subset_balanced_500": 2,
+    "2_subset_imbalanced_500": 4,
+    "3_subset_balanced_500": 2,
+    "3_subset_imbalanced_500": 1
+  },
+  "within_arm_rankings_preserved": true,
+  "missing_prediction_sets": [],
+  "aggregation": "Pool three test subsets per fit; average HF fit scores separately"
+}

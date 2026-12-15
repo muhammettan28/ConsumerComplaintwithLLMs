@@ -1,0 +1,23 @@
+{
+  "model": "qwen3",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "train_size": 500,
+  "seed": 1,
+  "epochs": 3,
+  "rank": 8,
+  "max_length": 512,
+  "max_steps": -1,
+  "preflight": false,
+  "resume": false,
+  "hf_model_id": "Qwen/Qwen3-14B",
+  "hf_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ]
+}

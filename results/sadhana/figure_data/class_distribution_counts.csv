@@ -1,0 +1,6 @@
+,"Length-filtered (N=103,915)","Deduplicated pool (N=72,611)","Reduced imbalance (N=1,000)","Balanced (N=1,000)"
+retail_banking,7333,7275,100,200
+credit_reporting,66071,37142,511,200
+credit_card,7803,7238,100,200
+mortgages_and_loans,8007,7766,107,200
+debt_collection,14701,13190,182,200

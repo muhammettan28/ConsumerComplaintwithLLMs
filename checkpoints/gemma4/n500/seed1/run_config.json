@@ -1,0 +1,23 @@
+{
+  "model": "gemma4",
+  "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+  "train_size": 500,
+  "seed": 1,
+  "epochs": 3,
+  "rank": 8,
+  "max_length": 512,
+  "max_steps": -1,
+  "preflight": false,
+  "resume": false,
+  "hf_model_id": "google/gemma-4-12B-it",
+  "hf_revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ]
+}
