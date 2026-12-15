@@ -15,9 +15,9 @@ from peft import PeftModel
 from transformers import BitsAndBytesConfig
 
 if __package__:
-    from .sadhana_audit import ROOT, CATEGORIES, matrix, metrics, strict_label, text_hash
+    from .audit_experiments import ROOT, CATEGORIES, matrix, metrics, strict_label, text_hash
 else:
-    from sadhana_audit import ROOT, CATEGORIES, matrix, metrics, strict_label, text_hash
+    from audit_experiments import ROOT, CATEGORIES, matrix, metrics, strict_label, text_hash
 if __package__:
     from .train_qlora import MODELS, END_TOKENS, load_frontend, model_loader, prompt_ids, prepare_quantized_model
 else:

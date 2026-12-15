@@ -10,9 +10,9 @@ from scipy.stats import binomtest
 from statsmodels.stats.multitest import multipletests
 
 if __package__:
-    from .sadhana_audit import ROOT, CATEGORIES, matrix, metrics
+    from .audit_experiments import ROOT, CATEGORIES, matrix, metrics
 else:
-    from sadhana_audit import ROOT, CATEGORIES, matrix, metrics
+    from audit_experiments import ROOT, CATEGORIES, matrix, metrics
 
 PATTERN = re.compile(r'preds_([123])_subset_(balanced|imbalanced)_(250|500)\.csv$')
 SCORES = ['accuracy','f1_weighted','f1_macro']
@@ -62,16 +62,16 @@ def paired_bootstrap(group, replicates):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bootstrap',type=int,default=5000)
-    parser.add_argument('--output',type=Path,default=ROOT/'results/sadhana/qlora_comparison')
+    parser.add_argument('--output',type=Path,default=ROOT/'results/experiments/qlora_comparison')
     parser.add_argument('--training-seed',type=int,default=1)
-    parser.add_argument('--base-root',type=Path,default=ROOT/'results/sadhana/hf_base')
+    parser.add_argument('--base-root',type=Path,default=ROOT/'results/experiments/hf_base')
     args=parser.parse_args()
     if args.bootstrap and args.bootstrap<100:parser.error('Use 0 or at least 100 replicates')
     args.output.mkdir(parents=True,exist_ok=True)
     per_test,pooled=[],[]
     for name in ['gemma4','qwen3','phi4']:
         base=args.base_root/name
-        adapted=ROOT/f'results/sadhana/qlora/{name}_n500_s{args.training_seed}'
+        adapted=ROOT/f'results/experiments/qlora/{name}_n500_s{args.training_seed}'
         if not (base/'evaluation_method.json').exists() or not (adapted/'evaluation_method.json').exists():continue
         method=json.loads((base/'evaluation_method.json').read_text())
         other=json.loads((adapted/'evaluation_method.json').read_text())

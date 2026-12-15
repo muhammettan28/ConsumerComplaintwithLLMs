@@ -11,7 +11,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / 'results/sadhana/replication_20261008'
+RUN = ROOT / 'results/experiments/replication_20261008'
 
 
 def atomic_json(path, value):
@@ -32,7 +32,7 @@ def main():
     for relative, expected in manifest['sha256'].items():
         if hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() != expected:
             raise ValueError(f'Dataset changed: {relative}')
-    encoder_revision = json.loads((ROOT / 'results/sadhana/distilbert/n20000/seed1/training_report.json').read_text())['hf_revision']
+    encoder_revision = json.loads((ROOT / 'results/experiments/distilbert/n20000/seed1/training_report.json').read_text())['hf_revision']
     jobs = []
     def add(key, command, completed=None, live=None, requires=()):
         jobs.append({'key': key, 'command': [sys.executable, '-u', *map(str, command)],
@@ -42,13 +42,13 @@ def main():
         out = ROOT / f'checkpoints/distilbert/n500/seed{seed}'
         add(f'distilbert_n500_s{seed}', [ROOT/'utils/train_encoder_baseline.py', '--train-size', 500,
             '--seed', seed, '--revision', encoder_revision, '--resume'],
-            ROOT/f'results/sadhana/distilbert/n500/seed{seed}/training_report.json', out/'run_status.json')
+            ROOT/f'results/experiments/distilbert/n500/seed{seed}/training_report.json', out/'run_status.json')
     for seed in [1, 2, 3]:
         out = ROOT / f'checkpoints/distilbert/n500_convergence/seed{seed}'
         add(f'distilbert_n500_convergence_s{seed}', [ROOT/'utils/train_encoder_baseline.py', '--train-size', 500,
             '--seed', seed, '--revision', encoder_revision, '--epochs', 30,
             '--run-tag', 'convergence', '--early-stopping-patience', 5, '--resume'],
-            ROOT/f'results/sadhana/distilbert/n500_convergence/seed{seed}/training_report.json', out/'run_status.json')
+            ROOT/f'results/experiments/distilbert/n500_convergence/seed{seed}/training_report.json', out/'run_status.json')
     for name in ['gemma4', 'qwen3', 'phi4']:
         revision = json.loads((ROOT/f'checkpoints/{name}/n500/seed1/training_report.json').read_text())['hf_revision']
         for seed in [2, 3]:
@@ -57,14 +57,14 @@ def main():
             add(train_key, [ROOT/'utils/train_qlora.py', '--model', name, '--train-size', 500,
                 '--seed', seed, '--revision', revision, '--resume'], out/'training_report.json', out/'run_status.json')
             live = RUN/f'evaluation/{name}_s{seed}/run_status.json'
-            adapted = ROOT/f'results/sadhana/qlora/{name}_n500_s{seed}'
-            base = ROOT/f'results/sadhana/hf_base_repeats/n500/seed{seed}/{name}'
+            adapted = ROOT/f'results/experiments/qlora/{name}_n500_s{seed}'
+            base = ROOT/f'results/experiments/hf_base_repeats/n500/seed{seed}/{name}'
             add(f'{name}_n500_s{seed}_evaluate', [ROOT/'utils/evaluate_qlora_pair.py', '--adapter', out,
                 '--base-output', base, '--adapter-output', adapted, '--status', live,
                 '--batch-size', 32, '--serial-samples', 100, '--resume'],
                 adapted/'evaluation_complete.json', live, [train_key])
     for seed in [2, 3]:
-        base = ROOT/f'results/sadhana/hf_base_repeats/n500/seed{seed}'
+        base = ROOT/f'results/experiments/hf_base_repeats/n500/seed{seed}'
         comparison = RUN/f'seed{seed}_comparison'
         summary_key = f'seed{seed}_statistics'
         add(summary_key, [ROOT/'utils/summarize_qlora_comparison.py', '--training-seed', seed,

@@ -13,16 +13,16 @@ from sklearn.pipeline import make_pipeline
 from sklearn.svm import LinearSVC
 
 if __package__:
-    from .sadhana_audit import CATEGORIES, ROOT
+    from .audit_experiments import CATEGORIES, ROOT
 else:
-    from sadhana_audit import CATEGORIES, ROOT
+    from audit_experiments import CATEGORIES, ROOT
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sizes", type=int, nargs="+", default=[500, 2000, 10000, 20000])
     args = parser.parse_args()
-    out = ROOT / "results/sadhana/classical"
+    out = ROOT / "results/experiments/classical"
     out.mkdir(parents=True, exist_ok=True)
     val = pd.read_csv(ROOT / "dataset/finetuning/validation.csv")
     summaries = []

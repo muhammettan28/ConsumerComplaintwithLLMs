@@ -26,16 +26,16 @@ if __package__:
 else:
     from run_inference import PROMPT_TEMPLATE, build_prompt
 if __package__:
-    from .sadhana_audit import CATEGORIES, strict_label, text_hash
+    from .audit_experiments import CATEGORIES, strict_label, text_hash
 else:
-    from sadhana_audit import CATEGORIES, strict_label, text_hash
+    from audit_experiments import CATEGORIES, strict_label, text_hash
 if __package__:
     from .summarize_qlora_comparison import measures, paired_bootstrap
 else:
     from summarize_qlora_comparison import measures, paired_bootstrap
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / 'results/sadhana/thinking_control_20261009'
+RUN = ROOT / 'results/experiments/thinking_control_20261009'
 SOURCE = ROOT / 'dataset/1_subset_balanced_500.csv'
 MODELS = {'gemma4': 'gemma4:12b', 'qwen3': 'qwen3:14b'}
 SEED = 20261009

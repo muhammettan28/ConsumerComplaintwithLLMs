@@ -40,8 +40,8 @@
     },
     "gemma4_n500_s3_evaluate": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/gemma4_n500_s3_evaluate.log",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/gemma4_s3/run_status.json",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/gemma4_n500_s3_evaluate.log",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/gemma4_s3/run_status.json",
       "started_local": "2026-10-08T13:19:23.505865+03:00",
       "pid": 4456,
       "elapsed_seconds": 2415.232037619,
@@ -62,7 +62,7 @@
     },
     "qwen3_n500_s2_train": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/qwen3_n500_s2_train.log",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/qwen3_n500_s2_train.log",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/qwen3/n500/seed2/run_status.json",
       "started_local": "2026-10-08T13:59:38.739304+03:00",
       "pid": 16348,
@@ -90,8 +90,8 @@
     },
     "qwen3_n500_s2_evaluate": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/qwen3_n500_s2_evaluate.log",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/qwen3_s2/run_status.json",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/qwen3_n500_s2_evaluate.log",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/qwen3_s2/run_status.json",
       "started_local": "2026-10-08T14:41:14.008648+03:00",
       "pid": 20001,
       "elapsed_seconds": 4680.558807764,
@@ -112,7 +112,7 @@
     },
     "qwen3_n500_s3_train": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/qwen3_n500_s3_train.log",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/qwen3_n500_s3_train.log",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/qwen3/n500/seed3/run_status.json",
       "started_local": "2026-10-08T15:59:14.570715+03:00",
       "pid": 55632,
@@ -145,8 +145,8 @@
     },
     "qwen3_n500_s3_evaluate": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/qwen3_n500_s3_evaluate.log",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/qwen3_s3/run_status.json",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/qwen3_n500_s3_evaluate.log",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/qwen3_s3/run_status.json",
       "started_local": "2026-10-08T16:40:34.865976+03:00",
       "pid": 75854,
       "elapsed_seconds": 4680.606751817,
@@ -167,7 +167,7 @@
     },
     "phi4_n500_s2_train": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/phi4_n500_s2_train.log",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/phi4_n500_s2_train.log",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/phi4/n500/seed2/run_status.json",
       "started_local": "2026-10-08T17:58:35.476006+03:00",
       "pid": 116300,
@@ -195,8 +195,8 @@
     },
     "phi4_n500_s2_evaluate": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/phi4_n500_s2_evaluate.log",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/phi4_s2/run_status.json",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/phi4_n500_s2_evaluate.log",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/phi4_s2/run_status.json",
       "started_local": "2026-10-08T18:39:10.774214+03:00",
       "pid": 136385,
       "elapsed_seconds": 5110.592764642999,
@@ -220,7 +220,7 @@
     },
     "phi4_n500_s3_train": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/phi4_n500_s3_train.log",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/phi4_n500_s3_train.log",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/phi4/n500/seed3/run_status.json",
       "started_local": "2026-10-08T20:04:21.369605+03:00",
       "pid": 180056,
@@ -248,8 +248,8 @@
     },
     "phi4_n500_s3_evaluate": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/phi4_n500_s3_evaluate.log",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/phi4_s3/run_status.json",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/phi4_n500_s3_evaluate.log",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/phi4_s3/run_status.json",
       "started_local": "2026-10-08T20:45:01.683547+03:00",
       "pid": 199333,
       "elapsed_seconds": 5045.7002565,
@@ -270,7 +270,7 @@
     },
     "seed2_statistics": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/seed2_statistics.log",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/seed2_statistics.log",
       "live_status": null,
       "started_local": "2026-10-08T22:09:07.387718+03:00",
       "pid": 240567,
@@ -279,7 +279,7 @@
     },
     "seed2_verify": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/seed2_verify.log",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/seed2_verify.log",
       "live_status": null,
       "started_local": "2026-10-08T22:09:22.402718+03:00",
       "pid": 240682,
@@ -288,7 +288,7 @@
     },
     "seed3_statistics": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/seed3_statistics.log",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/seed3_statistics.log",
       "live_status": null,
       "started_local": "2026-10-08T22:09:27.408437+03:00",
       "pid": 240725,
@@ -297,7 +297,7 @@
     },
     "seed3_verify": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/seed3_verify.log",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/seed3_verify.log",
       "live_status": null,
       "started_local": "2026-10-08T22:09:37.415596+03:00",
       "pid": 240802,
@@ -306,7 +306,7 @@
     },
     "aggregate_replications": {
       "phase": "complete",
-      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/logs/aggregate_replications.log",
+      "log": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/logs/aggregate_replications.log",
       "live_status": null,
       "started_local": "2026-10-08T22:09:42.421850+03:00",
       "pid": 240845,

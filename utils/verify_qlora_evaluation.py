@@ -9,9 +9,9 @@ import numpy as np
 import pandas as pd
 
 if __package__:
-    from .sadhana_audit import ROOT, CATEGORIES, strict_label, text_hash, matrix, metrics
+    from .audit_experiments import ROOT, CATEGORIES, strict_label, text_hash, matrix, metrics
 else:
-    from sadhana_audit import ROOT, CATEGORIES, strict_label, text_hash, matrix, metrics
+    from audit_experiments import ROOT, CATEGORIES, strict_label, text_hash, matrix, metrics
 
 
 def sha(path):
@@ -34,8 +34,8 @@ def check_rows(frame, source, expected_indices):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--comparison-dir', type=Path, default=ROOT/'results/sadhana/qlora_comparison')
-    parser.add_argument('--base-root', type=Path, default=ROOT/'results/sadhana/hf_base')
+    parser.add_argument('--comparison-dir', type=Path, default=ROOT/'results/experiments/qlora_comparison')
+    parser.add_argument('--base-root', type=Path, default=ROOT/'results/experiments/hf_base')
     parser.add_argument('--training-seed', type=int, default=1)
     args = parser.parse_args()
     out = args.comparison_dir
@@ -47,7 +47,7 @@ def main():
     prediction_count = serial_count = 0
     for name in ['gemma4', 'qwen3', 'phi4']:
         directories = {'base': args.base_root/name,
-                       'adapter': ROOT / f'results/sadhana/qlora/{name}_n500_s{args.training_seed}'}
+                       'adapter': ROOT / f'results/experiments/qlora/{name}_n500_s{args.training_seed}'}
         methods = {mode: json.loads((p / 'evaluation_method.json').read_text()) for mode, p in directories.items()}
         assert methods['base']['fingerprint'] == methods['adapter']['fingerprint']
         protocol = methods['base']

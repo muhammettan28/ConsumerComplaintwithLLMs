@@ -11,15 +11,16 @@ inference, QLoRA adaptation, supervised classifiers and thinking-on/off controls
 | `utils/` | Data preparation, training, inference, audits and figure generation |
 | `dataset/` | Source CSV, fixed test subsets and training/validation splits |
 | `preds/` | Predictions from the eleven-model zero-shot benchmark |
-| `results/sadhana/` | Metrics, configurations, comparisons and run metadata |
-| `results/sadhana/validation/` | Data integrity, overlap and split verification |
+| `results/experiments/` | Metrics, configurations, comparisons and run metadata |
+| `results/experiments/validation/` | Data integrity, overlap and split verification |
 | `figures/` | The twelve scientific figures used in the main paper and supplement |
 | `checkpoints/` | Local selected model weights and compact training records |
 
 The local `SAUCIS/` directory contains the current submission sources, PDFs,
 copyright form and figure assets. Manuscript files and model binaries are
-excluded from Git. Experiment directory identifiers are preserved so that
-recorded paths, manifests and verification scripts continue to match.
+excluded from Git. Results use the journal-neutral `results/experiments/` root.
+Individual run identifiers are preserved, and code and metadata use the current
+paths. Raw execution logs retain the paths recorded when the experiments ran.
 
 ## Environment
 
@@ -64,14 +65,14 @@ Jaccard checks and is approximate; it cannot rule out all paraphrases.
 Verify the saved splits without changing data or running a model:
 
 ```bash
-python utils/audit_split_integrity.py --output results/sadhana/validation/split_integrity.json
+python utils/audit_split_integrity.py --output results/experiments/validation/split_integrity.json
 ```
 
 Audit source texts with multiple labels and the sensitivity of saved
 500-character scores to excluding them:
 
 ```bash
-python utils/audit_source_label_ambiguity.py --output-dir results/sadhana/validation
+python utils/audit_source_label_ambiguity.py --output-dir results/experiments/validation
 ```
 
 This leaves all primary splits and predictions unchanged. HF sensitivity
@@ -119,33 +120,33 @@ model artifacts and output-token budgets.
 ## Analysis and saved results
 
 ```bash
-python utils/sadhana_audit.py --bootstrap 5000
-python utils/summarize_sadhana_baselines.py
+python utils/audit_experiments.py --bootstrap 5000
+python utils/summarize_supervised_baselines.py
 python utils/summarize_qlora_comparison.py --help
 python utils/verify_qlora_evaluation.py --help
 python utils/summarize_replications.py --help
 python utils/finetuning_status.py
 ```
 
-Multi-seed summaries are in `results/sadhana/replication_20261008/`, including
+Multi-seed summaries are in `results/experiments/replication_20261008/`, including
 `qlora_seed_summary.csv`, `encoder_summary.csv` and
 `label_matched_comparisons.csv`. Thinking-control results are in
-`results/sadhana/thinking_control_20261009/`. Invalid outputs count as errors.
+`results/experiments/thinking_control_20261009/`. Invalid outputs count as errors.
 Between-fit variation and paired test-set uncertainty are reported separately.
 
 The three-epoch 500-record DistilBERT control remains in
-`results/sadhana/distilbert/n500/`, because it is reported in the supplement.
+`results/experiments/distilbert/n500/`, because it is reported in the supplement.
 Training and evaluation logs remain alongside the completed runs. Pilot
 records that selected the thinking-control token budget remain with that
 experiment's protocol and amendment.
 
 | Reported evidence | Saved records |
 | --- | --- |
-| Eleven-model GGUF benchmark | `results/sadhana/per_run_metrics.csv`, `pooled_bootstrap_ci.csv`, `parser_audit.csv` and `preds/` |
-| Label-budget classifiers | `results/sadhana/supervised_baseline_summary.csv`, `classical/` and `distilbert/` |
-| Three-seed adaptation and resources | `results/sadhana/replication_20261008/`: `qlora_per_fit.csv`, `qlora_seed_summary.csv`, `training_resources.csv` and `label_matched_comparisons.csv` |
-| Thinking-policy control | `results/sadhana/thinking_control_20261009/`: fixed inputs, study plan, protocol, amendment, predictions and paired results |
-| Split integrity and source-label ambiguity | `results/sadhana/validation/`: integrity reports, affected input hashes and sensitivity results |
+| Eleven-model GGUF benchmark | `results/experiments/per_run_metrics.csv`, `pooled_bootstrap_ci.csv`, `parser_audit.csv` and `preds/` |
+| Label-budget classifiers | `results/experiments/supervised_baseline_summary.csv`, `classical/` and `distilbert/` |
+| Three-seed adaptation and resources | `results/experiments/replication_20261008/`: `qlora_per_fit.csv`, `qlora_seed_summary.csv`, `training_resources.csv` and `label_matched_comparisons.csv` |
+| Thinking-policy control | `results/experiments/thinking_control_20261009/`: fixed inputs, study plan, protocol, amendment, predictions and paired results |
+| Split integrity and source-label ambiguity | `results/experiments/validation/`: integrity reports, affected input hashes and sensitivity results |
 | Fit configuration and validation histories | Compact JSON records under `checkpoints/`, plus experiment training/evaluation logs |
 
 ## Figures
@@ -161,7 +162,7 @@ python utils/generate_comparison_figures.py
 ```
 
 The comparison generator also saves plotted values and source hashes under
-`results/sadhana/figure_data/`. Figure generation does not run a model or
+`results/experiments/figure_data/`. Figure generation does not run a model or
 update manuscript files.
 
 Source data, fixed splits, zero-shot predictions, compact metrics, method

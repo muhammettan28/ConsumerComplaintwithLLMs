@@ -16,9 +16,9 @@ if __package__:
 else:
     from prepare_finetuning_data import NearIndex
 if __package__:
-    from .sadhana_audit import ROOT, normalize, text_hash
+    from .audit_experiments import ROOT, normalize, text_hash
 else:
-    from sadhana_audit import ROOT, normalize, text_hash
+    from audit_experiments import ROOT, normalize, text_hash
 
 
 def main():

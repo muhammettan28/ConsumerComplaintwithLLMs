@@ -10,13 +10,13 @@ from scipy.stats import binomtest
 from statsmodels.stats.multitest import multipletests
 
 if __package__:
-    from .sadhana_audit import ROOT, matrix, metrics
+    from .audit_experiments import ROOT, matrix, metrics
 else:
-    from sadhana_audit import ROOT, matrix, metrics
+    from audit_experiments import ROOT, matrix, metrics
 
 
 def main():
-    root = ROOT / "results/sadhana"
+    root = ROOT / "results/experiments"
     cases = []
     for n in [500, 2000, 10000, 20000]:
         paths = root / "classical"

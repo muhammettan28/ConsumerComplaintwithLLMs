@@ -17,9 +17,9 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer, Ear
                           DataCollatorWithPadding, Trainer, TrainingArguments, set_seed)
 
 if __package__:
-    from .sadhana_audit import CATEGORIES, ROOT, matrix, metrics
+    from .audit_experiments import CATEGORIES, ROOT, matrix, metrics
 else:
-    from sadhana_audit import CATEGORIES, ROOT, matrix, metrics
+    from audit_experiments import CATEGORIES, ROOT, matrix, metrics
 if __package__:
     from .train_qlora import ProgressCallback
 else:
@@ -70,7 +70,7 @@ def main():
     if out.exists() and any(out.iterdir()) and not args.resume:
         raise FileExistsError(f"Refusing to overwrite {out}")
     out.mkdir(parents=True, exist_ok=True)
-    destination = ROOT / f"results/sadhana/distilbert/{budget_tag}/seed{args.seed}"
+    destination = ROOT / f"results/experiments/distilbert/{budget_tag}/seed{args.seed}"
     if (destination / 'training_report.json').exists():
         raise FileExistsError(f'Already completed: {destination}')
     config_path = out / 'run_config.json'

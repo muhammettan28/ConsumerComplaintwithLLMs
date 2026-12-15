@@ -13,15 +13,15 @@ from scipy.stats import binomtest
 from statsmodels.stats.multitest import multipletests
 
 if __package__:
-    from .sadhana_audit import ROOT, CATEGORIES
+    from .audit_experiments import ROOT, CATEGORIES
 else:
-    from sadhana_audit import ROOT, CATEGORIES
+    from audit_experiments import ROOT, CATEGORIES
 if __package__:
     from .summarize_qlora_comparison import measures, paired_bootstrap
 else:
     from summarize_qlora_comparison import measures, paired_bootstrap
 
-RUN = ROOT/'results/sadhana/replication_20261008'
+RUN = ROOT/'results/experiments/replication_20261008'
 NAMES = ['gemma4', 'qwen3', 'phi4']
 
 
@@ -30,8 +30,8 @@ def sha(path):
 
 
 def paths_for(name, seed):
-    base = ROOT/f'results/sadhana/hf_base/{name}' if seed == 1 else ROOT/f'results/sadhana/hf_base_repeats/n500/seed{seed}/{name}'
-    return base, ROOT/f'results/sadhana/qlora/{name}_n500_s{seed}'
+    base = ROOT/f'results/experiments/hf_base/{name}' if seed == 1 else ROOT/f'results/experiments/hf_base_repeats/n500/seed{seed}/{name}'
+    return base, ROOT/f'results/experiments/qlora/{name}_n500_s{seed}'
 
 
 def source_checked(path, expected_sha=None):
@@ -87,7 +87,7 @@ def main():
     encoder_rows, encoder_predictions = [], {}
     for variant, folder in [('three_epochs','n500'), ('convergence','n500_convergence')]:
         for seed in [1,2,3]:
-            directory = ROOT/f'results/sadhana/distilbert/{folder}/seed{seed}'
+            directory = ROOT/f'results/experiments/distilbert/{folder}/seed{seed}'
             if not (directory/'training_report.json').exists():
                 if args.allow_partial:
                     continue
@@ -122,7 +122,7 @@ def main():
         encoder_summary.to_csv(RUN/'encoder_summary.csv',index=False)
     fits = []
     for seed in [1,2,3]:
-        directory = ROOT/'results/sadhana/qlora_comparison' if seed==1 else RUN/f'seed{seed}_comparison'
+        directory = ROOT/'results/experiments/qlora_comparison' if seed==1 else RUN/f'seed{seed}_comparison'
         if not (directory/'verification.json').exists():
             if args.allow_partial:
                 continue
@@ -131,7 +131,7 @@ def main():
         assert verification['result']=='pass'
         # Revalidate the original pilot once to anchor its exported tables too.
         if 'comparison_sha256' not in verification:
-            base_root = ROOT/'results/sadhana/hf_base' if seed==1 else ROOT/f'results/sadhana/hf_base_repeats/n500/seed{seed}'
+            base_root = ROOT/'results/experiments/hf_base' if seed==1 else ROOT/f'results/experiments/hf_base_repeats/n500/seed{seed}'
             subprocess.run([sys.executable,str(ROOT/'utils/verify_qlora_evaluation.py'),
                             '--training-seed',str(seed),'--base-root',str(base_root),
                             '--comparison-dir',str(directory)],check=True)
@@ -156,7 +156,7 @@ def main():
                 completion = json.loads((adapted/'evaluation_complete.json').read_text())
                 predictions = pool(adapted,'preds_',row.condition,int(row.size),completion['prediction_sha256'])
                 for baseline in ['tfidf_svm','distilbert_convergence']:
-                    other = (pool(ROOT/'results/sadhana/classical','preds_tfidf_svc_n500_',row.condition,int(row.size))
+                    other = (pool(ROOT/'results/experiments/classical','preds_tfidf_svc_n500_',row.condition,int(row.size))
                              if baseline=='tfidf_svm' else encoder_predictions[('convergence',int(row.training_seed),row.condition,int(row.size))])
                     assert predictions[['test_subset','index','true_label']].equals(other[['test_subset','index','true_label']])
                     group = predictions[['test_subset','index','source_hash','text_hash','true_label']].copy()

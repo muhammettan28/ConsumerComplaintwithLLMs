@@ -72,7 +72,7 @@ REFERENCE = {
 }
 
 PREDS_DIR   = ROOT / "preds"
-RESULTS_DIR = ROOT / "results/sadhana/gguf_tables"
+RESULTS_DIR = ROOT / "results/experiments/gguf_tables"
 FIGS_DIR    = ROOT / "figures"
 
 

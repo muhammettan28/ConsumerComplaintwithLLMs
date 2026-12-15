@@ -41,7 +41,7 @@
         "12040accade4e8a0f71eabdb258fecc2e7e948be",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/distilbert/n500/seed1/training_report.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/distilbert/n500/seed1/training_report.json",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/distilbert/n500/seed1/run_status.json",
       "requires": []
     },
@@ -59,7 +59,7 @@
         "12040accade4e8a0f71eabdb258fecc2e7e948be",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/distilbert/n500/seed2/training_report.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/distilbert/n500/seed2/training_report.json",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/distilbert/n500/seed2/run_status.json",
       "requires": []
     },
@@ -77,7 +77,7 @@
         "12040accade4e8a0f71eabdb258fecc2e7e948be",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/distilbert/n500/seed3/training_report.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/distilbert/n500/seed3/training_report.json",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/distilbert/n500/seed3/run_status.json",
       "requires": []
     },
@@ -101,7 +101,7 @@
         "5",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/distilbert/n500_convergence/seed1/training_report.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/distilbert/n500_convergence/seed1/training_report.json",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/distilbert/n500_convergence/seed1/run_status.json",
       "requires": []
     },
@@ -125,7 +125,7 @@
         "5",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/distilbert/n500_convergence/seed2/training_report.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/distilbert/n500_convergence/seed2/training_report.json",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/distilbert/n500_convergence/seed2/run_status.json",
       "requires": []
     },
@@ -149,7 +149,7 @@
         "5",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/distilbert/n500_convergence/seed3/training_report.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/distilbert/n500_convergence/seed3/training_report.json",
       "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/distilbert/n500_convergence/seed3/run_status.json",
       "requires": []
     },
@@ -182,19 +182,19 @@
         "--adapter",
         "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/gemma4/n500/seed2",
         "--base-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed2/gemma4",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed2/gemma4",
         "--adapter-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/gemma4_n500_s2",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/gemma4_n500_s2",
         "--status",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/gemma4_s2/run_status.json",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/gemma4_s2/run_status.json",
         "--batch-size",
         "32",
         "--serial-samples",
         "100",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/gemma4_n500_s2/evaluation_complete.json",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/gemma4_s2/run_status.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/gemma4_n500_s2/evaluation_complete.json",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/gemma4_s2/run_status.json",
       "requires": [
         "gemma4_n500_s2_train"
       ]
@@ -228,19 +228,19 @@
         "--adapter",
         "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/gemma4/n500/seed3",
         "--base-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed3/gemma4",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed3/gemma4",
         "--adapter-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/gemma4_n500_s3",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/gemma4_n500_s3",
         "--status",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/gemma4_s3/run_status.json",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/gemma4_s3/run_status.json",
         "--batch-size",
         "32",
         "--serial-samples",
         "100",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/gemma4_n500_s3/evaluation_complete.json",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/gemma4_s3/run_status.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/gemma4_n500_s3/evaluation_complete.json",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/gemma4_s3/run_status.json",
       "requires": [
         "gemma4_n500_s3_train"
       ]
@@ -274,19 +274,19 @@
         "--adapter",
         "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/qwen3/n500/seed2",
         "--base-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed2/qwen3",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed2/qwen3",
         "--adapter-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/qwen3_n500_s2",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/qwen3_n500_s2",
         "--status",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/qwen3_s2/run_status.json",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/qwen3_s2/run_status.json",
         "--batch-size",
         "32",
         "--serial-samples",
         "100",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/qwen3_n500_s2/evaluation_complete.json",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/qwen3_s2/run_status.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/qwen3_n500_s2/evaluation_complete.json",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/qwen3_s2/run_status.json",
       "requires": [
         "qwen3_n500_s2_train"
       ]
@@ -320,19 +320,19 @@
         "--adapter",
         "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/qwen3/n500/seed3",
         "--base-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed3/qwen3",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed3/qwen3",
         "--adapter-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/qwen3_n500_s3",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/qwen3_n500_s3",
         "--status",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/qwen3_s3/run_status.json",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/qwen3_s3/run_status.json",
         "--batch-size",
         "32",
         "--serial-samples",
         "100",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/qwen3_n500_s3/evaluation_complete.json",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/qwen3_s3/run_status.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/qwen3_n500_s3/evaluation_complete.json",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/qwen3_s3/run_status.json",
       "requires": [
         "qwen3_n500_s3_train"
       ]
@@ -366,19 +366,19 @@
         "--adapter",
         "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/phi4/n500/seed2",
         "--base-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed2/phi4",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed2/phi4",
         "--adapter-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/phi4_n500_s2",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/phi4_n500_s2",
         "--status",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/phi4_s2/run_status.json",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/phi4_s2/run_status.json",
         "--batch-size",
         "32",
         "--serial-samples",
         "100",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/phi4_n500_s2/evaluation_complete.json",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/phi4_s2/run_status.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/phi4_n500_s2/evaluation_complete.json",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/phi4_s2/run_status.json",
       "requires": [
         "phi4_n500_s2_train"
       ]
@@ -412,19 +412,19 @@
         "--adapter",
         "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/checkpoints/phi4/n500/seed3",
         "--base-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed3/phi4",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed3/phi4",
         "--adapter-output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/phi4_n500_s3",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/phi4_n500_s3",
         "--status",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/phi4_s3/run_status.json",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/phi4_s3/run_status.json",
         "--batch-size",
         "32",
         "--serial-samples",
         "100",
         "--resume"
       ],
-      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/qlora/phi4_n500_s3/evaluation_complete.json",
-      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/evaluation/phi4_s3/run_status.json",
+      "completed_artifact": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/qlora/phi4_n500_s3/evaluation_complete.json",
+      "live_status": "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/evaluation/phi4_s3/run_status.json",
       "requires": [
         "phi4_n500_s3_train"
       ]
@@ -438,9 +438,9 @@
         "--training-seed",
         "2",
         "--base-root",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed2",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed2",
         "--output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/seed2_comparison",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/seed2_comparison",
         "--bootstrap",
         "5000"
       ],
@@ -461,9 +461,9 @@
         "--training-seed",
         "2",
         "--base-root",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed2",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed2",
         "--comparison-dir",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/seed2_comparison"
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/seed2_comparison"
       ],
       "completed_artifact": null,
       "live_status": null,
@@ -480,9 +480,9 @@
         "--training-seed",
         "3",
         "--base-root",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed3",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed3",
         "--output",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/seed3_comparison",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/seed3_comparison",
         "--bootstrap",
         "5000"
       ],
@@ -503,9 +503,9 @@
         "--training-seed",
         "3",
         "--base-root",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/hf_base_repeats/n500/seed3",
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/hf_base_repeats/n500/seed3",
         "--comparison-dir",
-        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/sadhana/replication_20261008/seed3_comparison"
+        "/home/tan/Documents/GitHub/ConsumerComplaintwithLLMs/results/experiments/replication_20261008/seed3_comparison"
       ],
       "completed_artifact": null,
       "live_status": null,

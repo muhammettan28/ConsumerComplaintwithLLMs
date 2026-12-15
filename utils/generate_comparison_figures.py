@@ -16,14 +16,14 @@ import numpy as np
 import pandas as pd
 
 if __package__:
-    from .sadhana_audit import CATEGORIES
+    from .audit_experiments import CATEGORIES
 else:
-    from sadhana_audit import CATEGORIES
+    from audit_experiments import CATEGORIES
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ROOT / 'figures'
-RUN = ROOT / 'results/sadhana/replication_20261008'
-OUT = ROOT / 'results/sadhana/figure_data'
+RUN = ROOT / 'results/experiments/replication_20261008'
+OUT = ROOT / 'results/experiments/figure_data'
 MODELS = {'gemma4': 'Gemma 4', 'qwen3': 'Qwen3', 'phi4': 'Phi-4'}
 
 
@@ -38,7 +38,7 @@ def main():
     sources = [ROOT / 'dataset/complaints.csv',
                ROOT / 'dataset/1_subset_balanced_500.csv',
                ROOT / 'dataset/1_subset_imbalanced_500.csv',
-               ROOT / 'results/sadhana/supervised_baseline_summary.csv',
+               ROOT / 'results/experiments/supervised_baseline_summary.csv',
                RUN / 'qlora_seed_summary.csv', RUN / 'qlora_per_fit.csv',
                RUN / 'encoder_summary.csv']
     raw = pd.read_csv(sources[0]).dropna(subset=['product', 'narrative'])

@@ -25,9 +25,9 @@ if __package__:
 else:
     from run_inference import build_prompt
 if __package__:
-    from .sadhana_audit import ROOT
+    from .audit_experiments import ROOT
 else:
-    from sadhana_audit import ROOT
+    from audit_experiments import ROOT
 
 MODELS = {"gemma4": "google/gemma-4-12B-it", "qwen3": "Qwen/Qwen3-14B",
           "phi4": "microsoft/phi-4"}

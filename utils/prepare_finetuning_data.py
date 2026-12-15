@@ -14,9 +14,9 @@ import pandas as pd
 from datasketch import MinHash, MinHashLSH
 
 if __package__:
-    from .sadhana_audit import CATEGORIES, ROOT, normalize, text_hash
+    from .audit_experiments import CATEGORIES, ROOT, normalize, text_hash
 else:
-    from sadhana_audit import CATEGORIES, ROOT, normalize, text_hash
+    from audit_experiments import CATEGORIES, ROOT, normalize, text_hash
 
 
 def shingles(text):

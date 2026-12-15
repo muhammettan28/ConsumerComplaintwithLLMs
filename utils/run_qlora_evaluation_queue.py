@@ -25,7 +25,7 @@ def main():
     args=parser.parse_args()
     lock=(ROOT/'checkpoints/.qlora_queue.lock').open('w')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    run=ROOT/'results/sadhana/evaluation_run';run.mkdir(parents=True,exist_ok=True)
+    run=ROOT/'results/experiments/evaluation_run';run.mkdir(parents=True,exist_ok=True)
     state={'phase':'running','started_local':datetime.now().astimezone().isoformat(),
         'batch_size':args.batch_size,'serial_samples':args.serial_samples,'jobs':{m:{'phase':'queued'} for m in args.models}}
     def update(name=None,detail=None,**changes):
@@ -41,8 +41,8 @@ def main():
     last_pairs=-1
     for stage, name in [(stage,name) for stage in ['primary','full'] for name in args.models]:
         update(phase='primary_comparisons' if stage=='primary' else 'remaining_tests')
-        base=ROOT/f'results/sadhana/hf_base/{name}'
-        adapted=ROOT/f'results/sadhana/qlora/{name}_n500_s1'
+        base=ROOT/f'results/experiments/hf_base/{name}'
+        adapted=ROOT/f'results/experiments/qlora/{name}_n500_s1'
         logfile=run/f'{name}.log';live=run/name/'run_status.json'
         if (base/'evaluation_complete.json').exists() and (adapted/'evaluation_complete.json').exists():
             update(name,{'phase':'complete','already_completed':True});continue
@@ -59,8 +59,8 @@ def main():
             while child.poll() is None:
                 detail=json.loads(live.read_text()) if live.exists() else {'phase':'initializing'}
                 update(name,{**detail,'pid':child.pid,'log':str(logfile)})
-                pairs=sum(1 for model in args.models for p in (ROOT/f'results/sadhana/hf_base/{model}').glob('preds_*.csv')
-                          if (ROOT/f'results/sadhana/qlora/{model}_n500_s1'/p.name).exists())
+                pairs=sum(1 for model in args.models for p in (ROOT/f'results/experiments/hf_base/{model}').glob('preds_*.csv')
+                          if (ROOT/f'results/experiments/qlora/{model}_n500_s1'/p.name).exists())
                 if pairs!=last_pairs:
                     if pairs and summarize(0):print('Partial summary failed; inspect queue journal',flush=True)
                     last_pairs=pairs

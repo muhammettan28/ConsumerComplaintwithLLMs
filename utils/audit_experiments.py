@@ -1,6 +1,6 @@
 """Audit saved experiments without changing their data or recorded predictions.
 
-python utils/sadhana_audit.py --bootstrap 5000
+python utils/audit_experiments.py --bootstrap 5000
 Intervals condition on these test sets, not model-training or prompt uncertainty.
 """
 import argparse
@@ -97,7 +97,7 @@ def main():
     args = parser.parse_args()
     if args.bootstrap < 100:
         parser.error("Use at least 100 bootstrap replicates")
-    out = ROOT / "results/sadhana"
+    out = ROOT / "results/experiments"
     out.mkdir(parents=True, exist_ok=True)
     datasets = {p.stem: pd.read_csv(p, keep_default_na=False)
                 for p in sorted((ROOT / "dataset").glob("*subset*.csv"))}

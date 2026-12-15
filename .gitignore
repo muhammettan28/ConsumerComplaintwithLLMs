@@ -22,14 +22,14 @@ __pycache__/
 !/README.md
 
 # Keep training/validation CSVs, manifests, compact metrics and method records.
-/results/sadhana/*.joblib
-/results/sadhana/**/*.jsonl
-/results/sadhana/**/preds_*.csv
-/results/sadhana/**/serial_benchmark.csv
-/results/sadhana/thinking_control_*/predictions.csv
-/results/sadhana/**/*build.log
+/results/experiments/*.joblib
+/results/experiments/**/*.jsonl
+/results/experiments/**/preds_*.csv
+/results/experiments/**/serial_benchmark.csv
+/results/experiments/thinking_control_*/predictions.csv
+/results/experiments/**/*build.log
 
 # Local publication checks and disposable build workspaces.
-/results/sadhana/**/manuscript_preview/
-/results/sadhana/**/manuscript_before_*/
-/results/sadhana/**/manuscript_*.json
+/results/experiments/**/manuscript_preview/
+/results/experiments/**/manuscript_before_*/
+/results/experiments/**/manuscript_*.json

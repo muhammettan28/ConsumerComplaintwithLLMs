@@ -35,7 +35,7 @@ def main():
     parser.add_argument("--models", nargs="+", choices=TAGS, default=list(TAGS))
     parser.add_argument("--train-size", type=int, choices=[500, 2000, 10000, 20000], default=500)
     parser.add_argument("--seeds", nargs="+", type=int, default=[1])
-    parser.add_argument("--run-dir", type=Path, default=ROOT / "results/sadhana/finetuning_run")
+    parser.add_argument("--run-dir", type=Path, default=ROOT / "results/experiments/finetuning_run")
     args = parser.parse_args()
     args.run_dir.mkdir(parents=True, exist_ok=True)
     (ROOT / "checkpoints").mkdir(exist_ok=True)
@@ -92,7 +92,7 @@ def main():
     environment.update({"PYTHONUNBUFFERED": "1", "HF_HUB_DISABLE_PROGRESS_BARS": "1",
                         "TOKENIZERS_PARALLELISM": "false"})
     for name in args.models:
-        preflight = json.loads((ROOT / f"results/sadhana/{name}_preflight.json").read_text())
+        preflight = json.loads((ROOT / f"results/experiments/{name}_preflight.json").read_text())
         for seed in args.seeds:
             key = f"{name}_n{args.train_size}_seed{seed}"
             destination = ROOT / f"checkpoints/{name}/n{args.train_size}/seed{seed}"

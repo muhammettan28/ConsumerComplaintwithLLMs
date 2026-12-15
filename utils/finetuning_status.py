@@ -5,11 +5,11 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / "results/sadhana/finetuning_run"
+RUN = ROOT / "results/experiments/finetuning_run"
 
 
 def show_thinking_status():
-    folder = ROOT/'results/sadhana/thinking_control_20261009'
+    folder = ROOT/'results/experiments/thinking_control_20261009'
     if not (folder/'status.json').exists():
         return
     state = json.loads((folder/'status.json').read_text())
@@ -28,11 +28,11 @@ def show_thinking_status():
         with (folder/'summary.csv').open() as stream:
             for row in csv.DictReader(stream):
                 print(f"  {row['model']} thinking={row['think']}: F1={float(row['f1_weighted']):.4f}, mean {float(row['mean_latency_s']):.2f}s, invalid {row['invalid']}")
-    print('  Results: results/sadhana/thinking_control_20261009/\n')
+    print('  Results: results/experiments/thinking_control_20261009/\n')
 
 
 def show_replication_status():
-    path = ROOT/'results/sadhana/replication_20261008/status.json'
+    path = ROOT/'results/experiments/replication_20261008/status.json'
     if not path.exists():
         return
     status = json.loads(path.read_text())
@@ -64,7 +64,7 @@ def show_replication_status():
     for key, job in jobs.items():
         if job.get('phase') in ['failed', 'blocked_by_failed_job']:
             print(f"  {key}: {job['phase']} | {job.get('log', '')}")
-    print('  Run: results/sadhana/replication_20261008/')
+    print('  Run: results/experiments/replication_20261008/')
     summary = path.parent/'qlora_seed_summary.csv'
     if summary.exists():
         with summary.open() as stream:
@@ -80,7 +80,7 @@ def show_replication_status():
 
 
 def show_evaluation_status():
-    path = ROOT / 'results/sadhana/evaluation_run/status.json'
+    path = ROOT / 'results/experiments/evaluation_run/status.json'
     if not path.exists():
         return
     status = json.loads(path.read_text())
@@ -104,8 +104,8 @@ def show_evaluation_status():
             print(f"    {item['dataset']}, {item.get('mode', '')}")
         if item['phase'] == 'failed':
             print(f"    Inspect {item.get('log')}")
-    print('  Results: results/sadhana/qlora_comparison/pooled_comparison.csv')
-    report = ROOT / 'results/sadhana/qlora_comparison/pooled_comparison.csv'
+    print('  Results: results/experiments/qlora_comparison/pooled_comparison.csv')
+    report = ROOT / 'results/experiments/qlora_comparison/pooled_comparison.csv'
     if report.exists():
         with report.open() as stream:
             rows = [r for r in csv.DictReader(stream) if r['condition']=='balanced' and r['size']=='500']

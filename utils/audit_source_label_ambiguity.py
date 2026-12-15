@@ -15,9 +15,9 @@ from pathlib import Path
 import pandas as pd
 
 if __package__:
-    from .sadhana_audit import ROOT, matrix, metrics, normalize, text_hash
+    from .audit_experiments import ROOT, matrix, metrics, normalize, text_hash
 else:
-    from sadhana_audit import ROOT, matrix, metrics, normalize, text_hash
+    from audit_experiments import ROOT, matrix, metrics, normalize, text_hash
 
 
 def main():
@@ -46,9 +46,9 @@ def main():
     for condition in ['balanced', 'imbalanced']:
         specs = [('GGUF', model, 'fixed', ROOT / 'preds', f'preds_{model}_') for model in gguf]
         specs += [('HF adapter', model, seed,
-                   ROOT / f'results/sadhana/qlora/{model}_n500_s{seed}', 'preds_')
+                   ROOT / f'results/experiments/qlora/{model}_n500_s{seed}', 'preds_')
                   for model in ['gemma4', 'qwen3', 'phi4'] for seed in [1, 2, 3]]
-        specs += [('SVM', f'n{n}', 'fixed', ROOT / 'results/sadhana/classical',
+        specs += [('SVM', f'n{n}', 'fixed', ROOT / 'results/experiments/classical',
                    f'preds_tfidf_svc_n{n}_') for n in [500, 2000, 10000, 20000]]
         for arm, model, seed, directory, prefix in specs:
             paths = [directory / f'{prefix}{s}_subset_{condition}_500.csv' for s in [1, 2, 3]]
